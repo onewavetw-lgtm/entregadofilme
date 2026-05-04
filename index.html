@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MundoFlix - Assista Agora</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #ff4d4d;
+            --primary-glow: rgba(255, 77, 77, 0.4);
+            --bg: #050507;
+            --card-bg: rgba(15, 15, 20, 0.8);
+            --text: #ffffff;
+            --text-dim: #a0a0ab;
+            --gold: #f5c518;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ── Background Overlays ── */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 77, 77, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(245, 197, 24, 0.05) 0%, transparent 40%);
+        }
+
+        /* ── Header ── */
+        header {
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            color: var(--primary);
+        }
+
+        /* ── Hero Section ── */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 100px 20px 60px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            color: var(--gold);
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.8s ease both;
+        }
+
+        .status-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold);
+            animation: pulse 1.5s infinite;
+        }
+
+        .headline {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            animation: fadeInDown 0.8s ease both 0.1s;
+        }
+
+        .headline span {
+            background: linear-gradient(135deg, #fff 0%, #a0a0ab 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+            animation: fadeInDown 0.8s ease both 0.2s;
+        }
+
+        /* ── Cinema Player ── */
+        .player-section {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 12px;
+            box-shadow:
+                0 40px 100px rgba(0, 0, 0, 0.8),
+                0 0 40px var(--primary-glow);
+            animation: scaleUp 1s cubic-bezier(0.16, 1, 0.3, 1) both 0.3s;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 177.77%;
+            /* 9:16 Aspect Ratio */
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ── Controls / Info ── */
+        .video-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10px 10px;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .quality {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hd-badge {
+            padding: 2px 6px;
+            border: 1px solid var(--text-dim);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        /* ── CTA Button ── */
+        .cta-container {
+            margin-top: 60px;
+            animation: fadeInUp 0.8s ease both 0.5s;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 100px;
+            box-shadow: 0 10px 30px var(--primary-glow);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+
+        /* ── Footer ── */
+        footer {
+            margin-top: auto;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ── Animations ── */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.4;
+            }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .container {
+                padding-top: 80px;
+            }
+
+            .headline {
+                font-size: 2.5rem;
+                letter-spacing: -1px;
+            }
+
+            .description {
+                font-size: 1rem;
+            }
+
+            .player-section {
+                border-radius: 18px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="logo">MUNDO<span style="color: #fff;">FLIX</span></div>
+    </header>
+
+    <main class="container">
+
+        <div class="status-badge">
+            <div class="dot"></div>
+            Transmissão em Alta Definição Liberada
+        </div>
+
+        <h1 class="headline">
+            <span>Assista o filme</span> abaixo
+        </h1>
+
+        <p class="description">
+            Preparamos uma experiência cinematográfica completa para você.
+            Certifique-se de estar em um ambiente tranquilo para aproveitar cada detalhe.
+        </p>
+
+        <div class="player-section">
+            <div class="video-container">
+                <!-- 
+           Link original: https://vimeo.com/share/306ba41d-e04c-4e0a-a640-12f906141ac3
+           Extraindo o ID para o embed do player
+        -->
+                <iframe
+                    src="https://player.vimeo.com/video/1188895847?h=7999eb8ca6&badge=0&autopause=0&player_id=0&app_id=58479"
+                    allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Vídeo Exclusivo">
+                </iframe>
+            </div>
+
+            <div class="video-info">
+                <div class="quality">
+                    <span class="hd-badge">HD</span>
+                    <span>Modo Retrato</span>
+                </div>
+                <div>
+                    <span style="color: var(--gold);">★ 4.9</span> (1.2k avaliações)
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-container">
+            <p style="margin-bottom: 15px; color: var(--text-dim); font-size: 0.9rem;">Problemas com o vídeo? Recarregue
+                a página.</p>
+            <a href="javascript:location.reload();" class="btn">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                        stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Recarregar Player
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; 2025 MundoFlix Studio. Todos os direitos reservados. <br>
+        Conteúdo protegido por criptografia de ponta a ponta.
+    </footer>
+
+</body>
+
+</html>
